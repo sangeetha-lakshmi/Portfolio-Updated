@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
 import { personalDetails } from '../data';
 import { Link } from 'react-scroll';
+import profileImg from '../assets/profile.jpeg';
 
 const Hero = () => {
     return (
@@ -40,7 +41,8 @@ const Hero = () => {
                             <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                         </Link>
                         <a
-                            href="#" // Replace with actual resume link if available
+                            href="/resume.pdf"
+                            download="Sangeetha_Lakshmi_Resume.pdf"
                             className="px-8 py-3 border border-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors flex items-center justify-center gap-2"
                         >
                             Download CV
@@ -79,7 +81,7 @@ const Hero = () => {
                         >
                             {/* Placeholder for user image - instructions to replace */}
                             <img
-                                src="/src/assets/profile.jpeg"
+                                src={profileImg}
                                 alt="Sangeetha Lakshmi"
                                 className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700"
                                 onError={(e) => {
