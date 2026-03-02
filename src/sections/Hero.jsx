@@ -7,8 +7,12 @@ import profileImg from '../assets/profile.jpeg';
 
 const Hero = () => {
     return (
-        <section id="home" className="min-h-screen flex items-center justify-center bg-white px-6 pt-20">
-            <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <section id="home" className="min-h-[90vh] flex items-center justify-center px-6 pt-12 relative overflow-hidden">
+            {/* Background Atmosphere */}
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/10 blur-[120px] rounded-full pointer-events-none"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
                 {/* Text Content */}
                 <motion.div
                     initial={{ opacity: 0, x: -50 }}
@@ -16,16 +20,22 @@ const Hero = () => {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="space-y-6"
                 >
-                    <div className="inline-block px-3 py-1 bg-purple-100 border border-purple-200 rounded-full text-purple-600 text-sm font-medium tracking-wide">
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="inline-block px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-medium"
+                    >
                         Portfolio 2026
-                    </div>
-                    <h1 className="text-5xl md:text-7xl font-bold text-gray-900 leading-tight">
+                    </motion.div>
+
+                    <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight tracking-tight">
                         Hi, I'm <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
                             {personalDetails.name}
                         </span>
                     </h1>
-                    <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
+                    <p className="text-xl text-slate-400 max-w-lg leading-relaxed font-medium">
                         {personalDetails.tagline}
                     </p>
 
@@ -35,32 +45,40 @@ const Hero = () => {
                             smooth={true}
                             duration={500}
                             offset={-70}
-                            className="px-8 py-3 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition-colors flex items-center justify-center gap-2 cursor-pointer group shadow-lg shadow-purple-200"
                         >
-                            View My Work
-                            <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                            <motion.button
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="px-8 py-3 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition-colors flex items-center justify-center gap-2 cursor-pointer group shadow-xl shadow-purple-900/20"
+                            >
+                                View Case Studies
+                                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                            </motion.button>
                         </Link>
-                        <a
+                        <motion.a
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
                             href="/resume.pdf"
                             download="Sangeetha_Lakshmi_Resume.pdf"
-                            className="px-8 py-3 border border-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors flex items-center justify-center gap-2"
+                            className="px-8 py-3 border border-white/10 text-white rounded-lg font-medium hover:bg-white/5 transition-colors flex items-center justify-center gap-2 backdrop-blur-sm"
                         >
-                            Download CV
+                            Download Resume
                             <Download size={20} />
-                        </a>
+                        </motion.a>
                     </div>
 
                     <div className="flex gap-4 pt-6">
                         {personalDetails.social.map((social) => (
-                            <a
+                            <motion.a
+                                whileHover={{ y: -5, scale: 1.1 }}
                                 key={social.name}
                                 href={social.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-3 bg-gray-50 rounded-full text-gray-500 hover:text-purple-600 hover:bg-white transition-all border border-gray-200 hover:border-purple-200 shadow-sm"
+                                className="p-3 bg-white/5 rounded-full text-slate-400 hover:text-purple-400 hover:bg-white/10 transition-all border border-white/10 hover:border-purple-500/30 shadow-sm"
                             >
                                 <social.icon size={20} />
-                            </a>
+                            </motion.a>
                         ))}
                     </div>
                 </motion.div>
@@ -73,51 +91,50 @@ const Hero = () => {
                     className="relative hidden md:block"
                 >
                     <div className="relative z-10 w-full max-w-[400px] aspect-square mx-auto">
-                        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600 rounded-3xl blur-2xl opacity-20 animate-pulse"></div>
+                        <div className="absolute inset-0 bg-gradient-to-br from-purple-600/30 to-pink-600/30 rounded-3xl blur-3xl animate-pulse"></div>
                         <motion.div
                             animate={{ y: [0, -15, 0] }}
                             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                            className="relative h-full w-full bg-white rounded-3xl overflow-hidden border-2 border-white shadow-2xl"
+                            className="relative h-full w-full bg-slate-900 rounded-3xl overflow-hidden border border-white/10 shadow-3xl group"
                         >
-                            {/* Placeholder for user image - instructions to replace */}
                             <img
                                 src={profileImg}
                                 alt="Sangeetha Lakshmi"
-                                className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+                                className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
                                 onError={(e) => {
                                     e.target.style.display = 'none';
                                     e.target.nextSibling.style.display = 'flex';
                                 }}
                             />
-                            <div className="absolute inset-0 hidden items-center justify-center bg-gray-100 text-gray-500 font-medium text-center p-4">
-                                Image not found. <br /> Please save your photo as <br /> 'src/assets/profile.jpg'
+                            <div className="absolute inset-0 hidden items-center justify-center bg-slate-800 text-slate-500 font-medium text-center p-4">
+                                Image not found.
                             </div>
 
                             {/* Overlay Content */}
-                            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-white/90 to-transparent">
+                            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-slate-950/90 to-transparent">
                                 <div className="flex items-center gap-3 mb-2">
-                                    <div className="h-3 w-3 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
-                                    <span className="text-gray-800 font-medium text-sm">Available for work</span>
+                                    <div className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_12px_rgba(34,197,94,0.8)] animate-pulse"></div>
+                                    <span className="text-slate-300 font-medium text-xs uppercase tracking-widest">Available for work</span>
                                 </div>
-                                <h3 className="text-2xl font-bold text-gray-900">Full Stack Developer</h3>
+                                <h3 className="text-2xl font-bold text-white tracking-tight">{personalDetails.role}</h3>
                             </div>
                         </motion.div>
 
-                        {/* Floating Tech Badges */}
+                        {/* Floating Interaction Elements */}
                         <motion.div
                             animate={{ y: [0, 15, 0], rotate: [0, 5, 0] }}
                             transition={{ duration: 5, repeat: Infinity, delay: 1 }}
-                            className="absolute -right-8 top-10 p-4 bg-white/80 backdrop-blur-md rounded-2xl border border-white shadow-xl"
+                            className="absolute -right-8 top-10 p-4 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl"
                         >
-                            <span className="text-3xl">⚛️</span>
+                            <span className="text-3xl filter drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">⚛️</span>
                         </motion.div>
 
                         <motion.div
                             animate={{ y: [0, -15, 0], rotate: [0, -5, 0] }}
                             transition={{ duration: 7, repeat: Infinity, delay: 0.5 }}
-                            className="absolute -left-8 bottom-20 p-4 bg-white/80 backdrop-blur-md rounded-2xl border border-white shadow-xl"
+                            className="absolute -left-8 bottom-20 p-4 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 shadow-2xl"
                         >
-                            <span className="text-3xl">🚀</span>
+                            <span className="text-3xl filter drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">🚀</span>
                         </motion.div>
                     </div>
                 </motion.div>

@@ -1,9 +1,9 @@
-import { Github, Linkedin, Mail, Phone, ExternalLink, Code2, Database, Layout, Server, Terminal, Figma } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, ExternalLink, Code2, Database, Layout, Server, Terminal, Figma, Music, Heart, BookOpen, ClipboardList } from "lucide-react";
 
 export const personalDetails = {
     name: "Sangeetha Lakshmi",
-    role: "Full Stack Developer",
-    tagline: "Building scalable web applications with modern technologies.",
+    role: "Full Stack Developer | Backend Specialist",
+    tagline: "Building scalable backend architectures and robust full-stack systems with a focus on performance and reliability.",
     email: "sangeethalachu0@gmail.com",
     phone: "8590717657",
     location: "Kerala, India",
@@ -22,7 +22,7 @@ export const personalDetails = {
 };
 
 export const aboutMe = {
-    summary: `Aspiring web developer with a strong interest in building responsive and scalable web applications using frontend and backend technologies. Experienced in working with databases, APIs, and basic deployment. Familiar with UI/UX principles, collaborative projects, and problem-solving approaches. Motivated to learn modern web technologies and contribute effectively to real-world development teams.`,
+    summary: `Dedicated Full-Stack Developer specializing in backend architecture and scalable web systems. With a strong foundation in Node.js, PostgreSQL, and system design, I focus on building efficient APIs, optimizing database performance, and creating seamless end-to-end user experiences. I thrive on solving complex logic puzzles and engineering robust solutions that scale.`,
     education: [
         {
             degree: "B.Tech Computer Science & Engineering",
@@ -47,81 +47,94 @@ export const aboutMe = {
 
 export const skills = [
     {
-        category: "Languages",
-        items: ["JavaScript", "Java", "Python", "SQL"],
-        icon: Code2, // Using Lucide icon component reference
-    },
-    {
-        category: "Frontend",
-        items: ["React.js", "HTML", "CSS", "Tailwind CSS"],
-        icon: Layout,
-    },
-    {
-        category: "Backend",
-        items: ["Node.js", "Express.js"],
+        category: "Backend & Systems",
+        items: ["Node.js", "Express.js", "Python", "Java", "System Design"],
         icon: Server,
     },
     {
-        category: "Databases",
-        items: ["PostgreSQL", "MongoDB", "NeonDB"],
+        category: "Databases & Storage",
+        items: ["PostgreSQL", "MongoDB", "NeonDB", "SQL Optimization", "Relational Mapping"],
         icon: Database,
     },
     {
-        category: "Tools",
-        items: ["Git", "VS Code", "Postman", "Figma", "Vercel", "Netlify"],
+        category: "Frontend Development",
+        items: ["React.js", "Vite", "Tailwind CSS", "State Management"],
+        icon: Layout,
+    },
+    {
+        category: "Languages",
+        items: ["JavaScript (ES6+)", "SQL", "Java Core", "HTML5/CSS3"],
+        icon: Code2,
+    },
+    {
+        category: "Tools & DevOps",
+        items: ["Git", "Postman", "Vercel", "Netlify", "REST APIs", "VS Code"],
         icon: Terminal,
     },
 ];
 
 export const projects = [
     {
-        title: "Smart Diet Planner",
-        description: "React-based web application to generate personalized weekly diet plans based on user metrics. Features calorie calculations, meal planning, and grocery lists.",
+        title: "Smart Diet Planner Architecture",
+        description: {
+            problem: "Designing a dynamic meal generator required complex logic for nutritional mapping and grocery aggregation.",
+            solution: "Engineered a logic-driven engine that processes user metrics to generate optimized weekly plans and automated grocery lists.",
+            result: "A fully functional system that balances performance with complex data handling."
+        },
         tech: ["React 19", "Vite", "Tailwind CSS"],
-        github: "https://github.com/sangeetha-lakshmi", // Placeholder if specific link not provided
-        link: "https://portfolio-sangeethalakshmi.netlify.app/", // Using portfolio link as placeholder or main link
+        github: "https://github.com/sangeetha-lakshmi",
+        icon: Layout,
     },
     {
-        title: "CareNest",
-        description: "Hospital management system frontend featuring workflow-based UI screens for patient management and appointments.",
-        tech: ["React", "CSS"],
+        title: "CareNest: Hospital Systems",
+        description: {
+            problem: "Complex hospital workflows require highly organized data structures and intuitive administration paths.",
+            solution: "Developed a management interface focusing on modular component architecture and efficient data flow between patient records and scheduling.",
+            result: "Reduced UI complexity and streamlined appointment management for administrators."
+        },
+        tech: ["React", "CSS Modules", "Context API"],
         github: "https://github.com/sangeetha-lakshmi",
+        icon: Heart,
     },
     {
-        title: "Bookitas",
-        description: "Online book rental platform frontend with booking flows and form handling.",
-        tech: ["React", "UI/UX"],
+        title: "Bookitas Rental Logic",
+        description: {
+            problem: "Managing rental states and availability across a digital library requires precise form validation and state tracking.",
+            solution: "Implemented robust form handling and rental workflows to manage availability and user interactions seamlessly.",
+            result: "A reliable frontend system that ensures data integrity during the booking process."
+        },
+        tech: ["React", "Formik/Yup", "State Persistence"],
         github: "https://github.com/sangeetha-lakshmi",
+        icon: BookOpen,
     },
     {
-        title: "Spotify Clone",
-        description: "Frontend replica of Spotify's core features, focusing on component architecture and responsive design.",
-        tech: ["React", "Tailwind CSS"],
+        title: "Scalable Spotify Replica",
+        description: {
+            problem: "Replicating a high-performance audio interface requires deep understanding of component hierarchy and asset optimization.",
+            solution: "Focused on a modular component architecture and responsive design patterns to mirror high-traffic streaming services.",
+            result: "A pixel-perfect, responsive UI that effectively handles nested routing and component reuse."
+        },
+        tech: ["React", "Tailwind CSS", "Framer Motion"],
         github: "https://github.com/sangeetha-lakshmi",
-    },
-    {
-        title: "Calculator Web App",
-        description: "Responsive calculator with arithmetic operations and clean UI.",
-        tech: ["HTML", "CSS", "JavaScript"],
-        github: "https://github.com/sangeetha-lakshmi",
+        icon: Music,
     },
 ];
 
 export const services = [
     {
-        title: "Frontend Development",
-        description: "Building responsive and interactive user interfaces using React and modern CSS frameworks.",
-        icon: Layout,
-    },
-    {
-        title: "Backend Integration",
-        description: "Connecting frontends to backend services, APIs, and databases.",
+        title: "Backend Architecture",
+        description: "Designing robust server-side systems, RESTful APIs, and efficient database schemas.",
         icon: Server,
     },
     {
-        title: "UI/UX Design",
-        description: "Designing intuitive and aesthetic interfaces using Figma.",
-        icon: Figma,
+        title: "Full-Stack Development",
+        description: "End-to-end application development with a focus on seamless frontend-backend integration.",
+        icon: Code2,
+    },
+    {
+        title: "Database Management",
+        description: "Expertise in SQL and NoSQL databases, focusing on performance and data integrity.",
+        icon: Database,
     },
 ];
 
